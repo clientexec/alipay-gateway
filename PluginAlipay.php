@@ -88,6 +88,7 @@ class PluginAlipay extends GatewayPlugin
 
     public function credit($params)
     {
+        return $this->user->lang("This payment gateway does not support refunds.");
     }
 
     public function payPC($invoiceInfo)
