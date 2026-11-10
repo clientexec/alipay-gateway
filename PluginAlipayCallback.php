@@ -45,6 +45,11 @@ class PluginAlipayCallback extends PluginCallback
 
     public function processCallback()
     {
+        // Execute PluginCallback::processCallback() first
+        if (!parent::processCallback()) {
+            return;
+        }
+
         $config = $this->loadVars();
         Factory::setOptions($config);
         $result = Factory::payment()->common()->verifyNotify($_POST);
