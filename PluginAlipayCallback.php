@@ -60,7 +60,7 @@ class PluginAlipayCallback extends PluginCallback
             $cPlugin->m_TransactionID = $InvoiceInfo["ID"];
             $cPlugin->setAmount($InvoiceInfo["Amount"]);
             $cPlugin->setAction('charge');
-            $transaction = "{$_GET['plugin']} Payment of {$InvoiceInfo["Amount"]} was accepted";
+            $transaction = "{$_GET['plugin']} Payment of {$InvoiceInfo['Amount']} was accepted";
             $cPlugin->PaymentAccepted($InvoiceInfo["Amount"], $transaction, $InvoiceInfo["ID"]);
         } else {
             $transaction = 'Invalid Transaction';
